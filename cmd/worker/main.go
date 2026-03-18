@@ -53,46 +53,6 @@ func main() {
 
 	fmt.Printf("\nSearch complete! Found %d matches.", totalCount)
 
-	// // open the file
-	// file, err := os.Open(*filePath)
-	// if err != nil {
-	// 	fmt.Printf("Error opening file: %v\n", err)
-	// 	return
-	// }
-
-	// defer file.Close()
-
-	// // create a scanner
-	// bufferedScanner := bufio.NewScanner(file)
-
-	// // create the buffer in which the scanner will write
-	// buf := make([]byte, 1024*1024)
-	// // set the buffer for the scanner
-	// bufferedScanner.Buffer(buf, bufio.MaxScanTokenSize)
-
-	// foundCount := 0
-	// lineNumber := 0
-
-	// fmt.Printf("Searching for '%s' in %s...\n", searchTerm, filePath)
-
-	// // while it can scan chunks
-	// for bufferedScanner.Scan() {
-	// 	// get the bytes
-	// 	line := bufferedScanner.Bytes()
-
-	// 	lineNumber++
-	// 	if bytes.Contains(line, []byte(searchTerm)) {
-	// 		foundCount++
-	// 		fmt.Printf("(%d) match found on line: '%d'\n", foundCount, lineNumber)
-	// 	}
-	// }
-
-	// if err := bufferedScanner.Err(); err != nil {
-	// 	fmt.Printf("error scanning file: %v\n", err)
-	// }
-
-	// fmt.Printf("search complete! found %d matches.\n", foundCount)
-
 }
 
 func searchChunk(workerID int, filePath string, start int64, end int64, searchTerm []byte, totalCount *int64, wg *sync.WaitGroup) {
