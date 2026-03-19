@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option go_package = "logscale/api";
+
+package logscale;
+
+message SearchRequest {
+    string search_term = 1;
+    string file_path = 2;
+    int32 num_workers = 3;
+}
+
+message SearchResponse {
+    int32 worker_id = 1;
+    int64 offset = 2;
+    string match_line = 3;
+}
+
+service LogScaleNode {
+    rpc Search(SearchRequest) returns (stream SearchResponse);
+}
