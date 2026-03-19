@@ -14,3 +14,10 @@ The complete system architecture will consist of two core components:
 
 * **The Worker Daemon (The Swarm):** Lightweight agents deployed across target machines. When triggered, a Worker utilizes optimized file-chunking and lock-free concurrency to search multiple local log files in parallel, maximizing the host machine's disk I/O and CPU without spiking RAM usage.
 * **The Master CLI / TUI (The Control Plane):** The user-facing command center. It allows users to query the swarm, target specific subsets of machines (using metadata, tags, or aliases), and aggregate the streaming gRPC responses into a single, cohesive terminal output.
+
+
+
+### Current progress
+- [x] Local multi-threaded log searching engine
+- [x] gRPC worker server that exposes the search functionality over the network
+- [ ] Master CLI that can query multiple workers and aggregate results
