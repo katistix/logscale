@@ -6,14 +6,14 @@ import (
 	"log"
 	"net"
 
-	"github.com/katistix/logscale/internal/worker"
+	worker "github.com/katistix/logscale/internal/worker_daemon"
 	"github.com/katistix/logscale/logscale/api"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 )
 
 func main() {
-	port := flag.Int("port", 60001, "The server port")
+	port := flag.Int("port", 60000, "The server port")
 	flag.Parse()
 
 	address := fmt.Sprintf(":%d", *port)

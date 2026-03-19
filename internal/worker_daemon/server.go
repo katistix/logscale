@@ -2,6 +2,7 @@ package worker
 
 import (
 	"log"
+	"time"
 
 	"github.com/katistix/logscale/internal/engine"
 	"github.com/katistix/logscale/logscale/api"
@@ -30,6 +31,8 @@ func (s *WorkerServer) Search(req *api.SearchRequest, stream api.LogScaleNode_Se
 
 	var matchesSent int64 = 0
 
+	startTime := time.Now()
+
 	// will run until the engine closes the `matchStream` channel
 	for match := range matchStream {
 		resp := &api.SearchResponse{
@@ -48,6 +51,7 @@ func (s *WorkerServer) Search(req *api.SearchRequest, stream api.LogScaleNode_Se
 	}
 
 	log.Printf("Search complete! Found %d matches.", matchesSent)
+	log.Printf("Search duration: %v", time.Since(startTime))
 
 	return nil
 }
